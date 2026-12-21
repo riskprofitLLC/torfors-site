@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Torfors — Tor VPN для Android</title>
-<meta name="description" content="Torfors — бесплатный Tor VPN для Android. Весь трафик устройства или только выбранные приложения — через сеть Tor. Кнопка «Новый IP», мосты snowflake/webtunnel/obfs4, фильтр приложений.">
+<meta name="description" content="Torfors — бесплатный Tor VPN для Android. Весь трафик устройства или только выбранные приложения — через сеть Tor. Кнопка «Новый IP», фильтр приложений.">
 <link rel="canonical" href="https://ednar.duckdns.org/tor-mobile/">
 <meta property="og:title" content="Torfors — Tor VPN для Android">
 <meta property="og:description" content="Весь трафик телефона или только выбранные приложения — через Tor. Бесплатно, Android 8.0+.">
@@ -232,10 +232,6 @@ h3 { font-size: 1.25rem; }
   font-size: .75rem; color: var(--text); background: rgba(130,160,255,.06);
 }
 .phone-newip svg { width: 16px; height: 16px; color: var(--accent-cyan); }
-.phone-bridge {
-  margin-top: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-  font-size: .7rem; color: var(--muted); display: flex; align-items: center; gap: 8px;
-}
 .phone-bridge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
 .phone-bridge b { color: var(--text); font-weight: 600; }
 .qr-card {
@@ -276,27 +272,6 @@ h3 { font-size: 1.25rem; }
 .bento-icon svg { width: 24px; height: 24px; }
 .bento-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .bento-card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
-.toggle-list { margin-top: 14px; display: grid; gap: 8px; }
-.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--text); }
-.toggle {
-  width: 40px; height: 22px; border-radius: 999px; background: rgba(130,160,255,.18);
-  position: relative; flex-shrink: 0; border: 1px solid var(--border);
-}
-.toggle::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--muted); transition: transform .2s, background .2s;
-}
-.toggle.on { background: rgba(61,210,245,.25); border-color: var(--accent-cyan); }
-.toggle.on::after { transform: translateX(18px); background: var(--accent-cyan); }
-
-/* ===== Шаги ===== */
-.steps { display: grid; gap: 24px; position: relative; }
-@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
-.steps::before {
-  content: ""; position: absolute; top: 28px; left: 12%; right: 12%; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-  display: none;
-}
 @media (min-width: 768px) { .steps::before { display: block; } }
 .step { text-align: center; position: relative; }
 .step-num {
@@ -311,26 +286,6 @@ h3 { font-size: 1.25rem; }
 .steps-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; max-width: 560px; margin-left: auto; margin-right: auto; }
 
 /* ===== Обход блокировок ===== */
-.bypass-grid { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 1024px) { .bypass-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
-.bypass-text h2 { margin-bottom: 16px; }
-.bypass-text p { color: var(--muted); margin-bottom: 14px; }
-.bypass-text ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
-.bypass-text li { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: .95rem; }
-.bypass-text li svg { width: 20px; height: 20px; color: var(--accent-cyan); flex-shrink: 0; margin-top: 3px; }
-.route-svg { width: 100%; height: auto; }
-.route-line { stroke: var(--accent-blue); stroke-width: 2; fill: none; stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -28; } }
-.route-node { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.5; }
-.route-label { fill: var(--text); font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; }
-.route-sub { fill: var(--muted); font-family: "Inter", sans-serif; font-size: 10px; }
-
-/* ===== Нюансы ===== */
-.caveat {
-  display: flex; gap: 18px; align-items: flex-start;
-  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
-  padding: 24px; max-width: 860px; margin: 0 auto;
-}
 .caveat-icon {
   width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
   background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.35);
@@ -459,7 +414,6 @@ h3 { font-size: 1.25rem; }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
               Новый IP
             </div>
-            <div class="phone-bridge"><span class="dot"></span><span>Мост: <b>snowflake</b></span></div>
           </div>
         </div>
       </div>
@@ -491,19 +445,9 @@ h3 { font-size: 1.25rem; }
         <p>Смена выходного узла в один тап — без перезапуска приложения.</p>
       </div>
       <div class="bento-card large reveal">
-        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-4 4 4 4-4 4 4"/><path d="M4 7l4 4 4-4 4 4 4-4"/></svg></div>
-        <h3>Мосты</h3>
-        <p>snowflake, webtunnel и obfs4 — работает там, где Tor заблокирован.</p>
-      </div>
-      <div class="bento-card large reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></div>
         <h3>Фильтр приложений</h3>
         <p>Через VPN — только выбранные приложения. Остальные работают напрямую.</p>
-      </div>
-      <div class="bento-card reveal">
-        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg></div>
-        <h3>Запасной канал</h3>
-        <p>Cloudflare WARP как резервный канал.</p>
       </div>
       <div class="bento-card reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
@@ -547,41 +491,6 @@ h3 { font-size: 1.25rem; }
   </div>
 </section>
 
-<!-- ===== Обход блокировок ===== -->
-<section class="section section-alt" id="bypass">
-  <div class="container bypass-grid">
-    <div class="bypass-text reveal">
-      <div class="kicker" style="color:var(--accent-cyan);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">Обход блокировок</div>
-      <h2>Работает там, где Tor заблокирован</h2>
-      <p>Мосты маскируют трафик под обычный HTTPS-трафик — приложение подключается даже при блокировке Tor.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>snowflake</b> — мост через WebRTC, обходит блокировки</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>webtunnel</b> — мост через обычный HTTPS</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>obfs4</b> — обфусцированный мост</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Запасной канал через <b>Cloudflare WARP</b></span></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <svg class="route-svg" viewBox="0 0 480 220" role="img" aria-label="Схема пути трафика: телефон, мост, сеть Tor, сайт">
-        <line class="route-line" x1="70" y1="110" x2="150" y2="110"/>
-        <line class="route-line" x1="230" y1="110" x2="310" y2="110"/>
-        <line class="route-line" x1="390" y1="110" x2="430" y2="110"/>
-        <rect class="route-node" x="10" y="70" width="60" height="80" rx="10"/>
-        <text class="route-label" x="40" y="105" text-anchor="middle">Телефон</text>
-        <text class="route-sub" x="40" y="122" text-anchor="middle">Torfors</text>
-        <rect class="route-node" x="150" y="70" width="80" height="80" rx="10"/>
-        <text class="route-label" x="190" y="105" text-anchor="middle">Мост</text>
-        <text class="route-sub" x="190" y="122" text-anchor="middle">snowflake</text>
-        <rect class="route-node" x="310" y="70" width="80" height="80" rx="10"/>
-        <text class="route-label" x="350" y="105" text-anchor="middle">Сеть Tor</text>
-        <text class="route-sub" x="350" y="122" text-anchor="middle">3 узла</text>
-        <rect class="route-node" x="430" y="70" width="40" height="80" rx="10"/>
-        <text class="route-label" x="450" y="105" text-anchor="middle">Сайт</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
 <!-- ===== Нюансы ===== -->
 <section class="section">
   <div class="container">
@@ -620,10 +529,6 @@ h3 { font-size: 1.25rem; }
       <details class="faq-item reveal">
         <summary>Как установить APK? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="faq-body">Скачайте APK, разрешите установку из неизвестных источников и откройте скачанный файл.</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Что делать, если Tor заблокирован? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="faq-body">Используйте мосты snowflake, webtunnel или obfs4 — они маскируют трафик под обычный HTTPS. Запасной канал — Cloudflare WARP.</div>
       </details>
       <details class="faq-item reveal">
         <summary>Как сменить IP? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
