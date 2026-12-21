@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Torfors — Tor VPN для Android</title>
-<meta name="description" content="Torfors — бесплатный Tor VPN для Android. Весь трафик устройства через сеть Tor, кнопка «Новый IP», мосты snowflake/webtunnel/obfs4, фильтр приложений.">
+<meta name="description" content="Torfors — бесплатный Tor VPN для Android. Весь трафик устройства или только выбранные приложения — через сеть Tor. Кнопка «Новый IP», мосты snowflake/webtunnel/obfs4, фильтр приложений.">
 <link rel="canonical" href="https://ednar.duckdns.org/tor-mobile/">
 <meta property="og:title" content="Torfors — Tor VPN для Android">
-<meta property="og:description" content="Весь трафик телефона — через Tor. Бесплатно, Android 8.0+.">
+<meta property="og:description" content="Весь трафик телефона или только выбранные приложения — через Tor. Бесплатно, Android 8.0+.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/icon.png">
 <meta name="theme-color" content="#0A0D1F" media="(prefers-color-scheme: dark)">
@@ -431,8 +431,8 @@ h3 { font-size: 1.25rem; }
   <div class="container hero-grid">
     <div class="hero-text">
       <span class="badge"><span class="dot"></span>Бесплатно · Android 8.0+</span>
-      <h1>Весь трафик телефона — <span class="grad-text">через Tor</span></h1>
-      <p class="hero-sub">Torfors — бесплатный Tor VPN для Android. Весь трафик устройства идёт через сеть Tor, а кнопка «Новый IP» меняет выходной узел в один тап.</p>
+      <h1>Весь трафик — <span class="grad-text">или выбранные приложения</span> — через Tor</h1>
+      <p class="hero-sub">Torfors — бесплатный Tor VPN для Android. Весь трафик устройства или только выбранные приложения — через сеть Tor. Кнопка «Новый IP» меняет выходной узел в один тап.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -465,7 +465,7 @@ h3 { font-size: 1.25rem; }
       </div>
       <div class="qr-card">
         <img src="assets/qr.svg" alt="QR-код для скачивания Torfors">
-        <p>Отсканируйте камерой телефона</p>
+        <p>Наведите камеру</p>
       </div>
     </div>
   </div>
@@ -482,8 +482,8 @@ h3 { font-size: 1.25rem; }
     <div class="bento">
       <div class="bento-card large reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg></div>
-        <h3>Весь трафик через Tor</h3>
-        <p>Весь трафик устройства идёт через сеть Tor — браузер, мессенджеры, приложения.</p>
+        <h3>Весь трафик или выбранные приложения</h3>
+        <p>Весь трафик устройства или только выбранные приложения — через сеть Tor.</p>
       </div>
       <div class="bento-card large reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
@@ -498,12 +498,7 @@ h3 { font-size: 1.25rem; }
       <div class="bento-card large reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></div>
         <h3>Фильтр приложений</h3>
-        <p>Через VPN только выбранные приложения.</p>
-        <div class="toggle-list">
-          <div class="toggle-row"><span>YouTube</span><span class="toggle on"></span></div>
-          <div class="toggle-row"><span>Telegram</span><span class="toggle on"></span></div>
-          <div class="toggle-row"><span>WhatsApp</span><span class="toggle"></span></div>
-        </div>
+        <p>Через VPN — только выбранные приложения. Остальные работают напрямую.</p>
       </div>
       <div class="bento-card reveal">
         <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg></div>
@@ -644,7 +639,7 @@ h3 { font-size: 1.25rem; }
     <div class="final-cta reveal">
       <div class="final-cta-inner">
         <h2>Попробуйте Torfors</h2>
-        <p>Бесплатный Tor VPN для Android. Весь трафик через сеть Tor.</p>
+        <p>Бесплатный Tor VPN для Android. Весь трафик или выбранные приложения — через сеть Tor.</p>
         <a class="btn btn-primary" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Скачать для Android
