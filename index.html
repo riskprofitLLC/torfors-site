@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torfors — Tor VPN для Android</title>
+<meta name="description" content="Torfors — бесплатный Tor VPN для Android: весь трафик через Tor, кнопка «Новый IP», мосты snowflake/webtunnel/obfs4, фильтр приложений.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #14101c;
+    --card: #1e1830;
+    --accent: #9d6bce;
+    --accent2: #7d4698;
+    --text: #ece7f5;
+    --muted: #a79ec0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #2a1f42 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px 32px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(157,107,206,.25);
+    border-radius: 20px;
+    max-width: 560px;
+    width: 100%;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .icon { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 2rem; margin: 16px 0 4px; letter-spacing: .5px; }
+  .tagline { color: var(--muted); margin-bottom: 24px; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 12px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 24px rgba(157,107,206,.35);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(157,107,206,.45); }
+  .meta { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+  .qr { margin: 22px auto 4px; background: #fff; padding: 10px; border-radius: 12px; width: 148px; height: 148px; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .qr-caption { color: var(--muted); font-size: .8rem; margin-bottom: 20px; }
+  ul.features {
+    list-style: none;
+    text-align: left;
+    margin: 8px auto 0;
+    max-width: 440px;
+    display: grid;
+    gap: 10px;
+  }
+  ul.features li { padding-left: 26px; position: relative; color: #d8d2e8; font-size: .95rem; }
+  ul.features li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 28px; text-align: center; }
+  code { background: #241d38; padding: 2px 6px; border-radius: 6px; font-size: .8em; word-break: break-all; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="assets/icon.png" alt="Torfors">
+    <h1>Torfors</h1>
+    <p class="tagline">Tor VPN для Android — весь трафик через Tor</p>
+
+    <a class="btn" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">Скачать для Android</a>
+    <p class="meta">Версия 0.1.0 · APK · 267 МБ · Android 8.0+</p>
+
+    <div class="qr"><img src="assets/qr.svg" alt="QR-код для скачивания" style="width:100%;height:100%"></div>
+    <p class="qr-caption">Отсканируйте камерой телефона</p>
+
+    <ul class="features">
+      <li>Весь трафик устройства идёт через сеть Tor</li>
+      <li>Кнопка «Новый IP» — смена выходного узла в один тап</li>
+      <li>Мосты snowflake, webtunnel и obfs4 — работает там, где Tor заблокирован</li>
+      <li>Фильтр приложений: через VPN только выбранные (YouTube, Telegram, WhatsApp…)</li>
+      <li>Запасной канал через Cloudflare WARP (CFW)</li>
+      <li>Автообновление приложения</li>
+      <li>Тёмная и светлая тема</li>
+    </ul>
+  </main>
+  <footer>
+    Torfors · <code>https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk</code><br>
+    Установка: разрешите установку из неизвестных источников и откройте скачанный APK.
+  </footer>
+</body>
+</html>
