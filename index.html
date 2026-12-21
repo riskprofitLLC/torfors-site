@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torfors — Tor VPN для Android</title>
+<meta name="description" content="Torfors — бесплатный Tor VPN для Android. Весь трафик устройства через сеть Tor, кнопка «Новый IP», мосты snowflake/webtunnel/obfs4, фильтр приложений.">
+<link rel="canonical" href="https://ednar.duckdns.org/tor-mobile/">
+<meta property="og:title" content="Torfors — Tor VPN для Android">
+<meta property="og:description" content="Весь трафик телефона — через Tor. Бесплатно, Android 8.0+.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/icon.png">
+<meta name="theme-color" content="#0A0D1F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F7FF" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Переменные ===== */
+:root {
+  --bg: #0A0D1F;
+  --bg-elevated: #0F1330;
+  --card: #151A3A;
+  --card-hover: #1B2148;
+  --border: rgba(130,160,255,.16);
+  --border-strong: rgba(130,160,255,.32);
+  --text: #EAF0FF;
+  --muted: #9AA6CC;
+  --accent-cyan: #3DD2F5;
+  --accent-blue: #3B7BFF;
+  --accent-violet: #8A5CF6;
+  --grad-brand: linear-gradient(135deg, #3DD2F5 0%, #3B7BFF 55%, #8A5CF6 100%);
+  --grad-button: linear-gradient(135deg, #3B7BFF 0%, #8A5CF6 100%);
+  --glow: 0 0 60px rgba(61,210,245,.25);
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-sm: 10px;
+  --maxw: 1200px;
+  --header-h: 64px;
+}
+[data-theme="light"] {
+  --bg: #F5F7FF;
+  --bg-elevated: #EBEFFF;
+  --card: #FFFFFF;
+  --card-hover: #F0F4FF;
+  --border: rgba(30,60,160,.12);
+  --border-strong: rgba(30,60,160,.28);
+  --text: #0E1330;
+  --muted: #55608A;
+  --accent-cyan: #0891B2;
+  --accent-blue: #2563EB;
+  --accent-violet: #7C3AED;
+  --grad-brand: linear-gradient(135deg, #0891B2 0%, #2563EB 55%, #7C3AED 100%);
+  --grad-button: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --glow: 0 0 60px rgba(8,145,178,.18);
+}
+
+/* ===== База ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+img, svg { max-width: 100%; }
+a { color: var(--accent-cyan); }
+section { scroll-margin-top: calc(var(--header-h) + 16px); }
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .container { padding: 0 32px; } }
+
+h1, h2, h3 { font-family: "Manrope", "Inter", sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
+h3 { font-size: 1.25rem; }
+.grad-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.muted { color: var(--muted); }
+
+/* skip-link */
+.skip-link {
+  position: absolute; top: -100px; left: 16px; z-index: 100;
+  background: var(--accent-blue); color: #fff; padding: 10px 18px;
+  border-radius: var(--radius-sm); text-decoration: none; font-weight: 600;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ===== Шапка ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  display: flex; align-items: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+@media (min-width: 768px) { .header-inner { padding: 0 32px; } }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-family: "Manrope", sans-serif; font-size: 1.1rem; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-links { display: none; gap: 22px; margin-left: auto; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+@media (min-width: 900px) { .nav-links { display: flex; } .header-actions { margin-left: 0; } }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+  background: transparent; color: var(--text); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s, border-color .2s;
+}
+.icon-btn:hover { background: rgba(130,160,255,.08); border-color: var(--border-strong); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+.burger { display: inline-flex; }
+@media (min-width: 900px) { .burger { display: none; } }
+.mobile-menu {
+  display: none; flex-direction: column; gap: 4px;
+  position: absolute; top: var(--header-h); left: 0; right: 0;
+  background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+  padding: 12px 20px 16px; z-index: 49;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--text); text-decoration: none; padding: 12px 8px; border-radius: var(--radius-sm); font-weight: 500; }
+.mobile-menu a:hover { background: rgba(130,160,255,.08); }
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: "Inter", sans-serif; font-weight: 600; font-size: 1.125rem;
+  padding: 16px 32px; border-radius: var(--radius-btn);
+  text-decoration: none; cursor: pointer; border: none;
+  min-height: 48px; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn-primary {
+  background: var(--grad-button); color: #fff;
+  box-shadow: 0 8px 30px rgba(59,123,255,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(59,123,255,.5); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover { background: rgba(130,160,255,.08); }
+.btn-secondary:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+.btn-sm { font-size: .95rem; padding: 10px 20px; min-height: 44px; }
+
+/* ===== Бейдж ===== */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); background: rgba(130,160,255,.08);
+  border-radius: 999px; padding: 6px 14px; font-size: .8125rem; color: var(--muted);
+}
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 10vw, 120px);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+}
+.hero::before { width: 520px; height: 520px; background: rgba(61,210,245,.18); top: -160px; left: -120px; }
+.hero::after { width: 560px; height: 560px; background: rgba(138,92,246,.16); bottom: -200px; right: -140px; }
+.hero-grid {
+  position: relative; display: grid; gap: 48px; align-items: center;
+}
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 32px; } }
+.hero-text { text-align: center; }
+@media (min-width: 1024px) { .hero-text { text-align: left; } }
+.hero-text .badge { margin-bottom: 20px; }
+.hero h1 { margin-bottom: 20px; }
+.hero-sub { color: var(--muted); font-size: 1.125rem; max-width: 520px; margin: 0 auto 28px; }
+@media (min-width: 1024px) { .hero-sub { margin-left: 0; } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+@media (min-width: 1024px) { .hero-cta { justify-content: flex-start; } }
+.hero-meta { margin-top: 16px; font-size: .85rem; color: var(--muted); }
+.hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 320px; }
+.orbit { position: absolute; border: 1px solid var(--border); border-radius: 50%; opacity: .5; pointer-events: none; }
+.orbit-1 { width: 340px; height: 340px; animation: spin 90s linear infinite; }
+.orbit-2 { width: 440px; height: 440px; animation: spin 140s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.orbit-dot { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 12px var(--accent-cyan); }
+.phone-wrap { position: relative; z-index: 2; animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(-8px); } 50% { transform: translateY(8px); } }
+.phone {
+  width: 230px; border-radius: 36px; padding: 12px;
+  background: linear-gradient(160deg, #232a4d, #12162e);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 30px 60px rgba(0,0,0,.5), var(--glow);
+}
+.phone-screen {
+  border-radius: 26px; background: var(--bg-elevated);
+  padding: 18px 14px; min-height: 400px; display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--border);
+}
+.phone-status { display: flex; justify-content: space-between; font-size: .65rem; color: var(--muted); padding: 0 4px; }
+.phone-app-name { text-align: center; font-family: "Manrope", sans-serif; font-weight: 700; font-size: .95rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.phone-app-name img { width: 18px; height: 18px; border-radius: 5px; }
+.phone-connect {
+  margin: 8px auto 0; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3DD2F5, #3B7BFF 55%, #8A5CF6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 0 40px rgba(61,210,245,.45);
+  color: #fff; font-weight: 700; font-size: .8rem; text-align: center; line-height: 1.2;
+}
+.phone-connect svg { width: 30px; height: 30px; }
+.phone-status-line { text-align: center; font-size: .75rem; color: var(--success); font-weight: 600; }
+.phone-newip {
+  margin: 0 auto; display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 16px;
+  font-size: .75rem; color: var(--text); background: rgba(130,160,255,.06);
+}
+.phone-newip svg { width: 16px; height: 16px; color: var(--accent-cyan); }
+.phone-bridge {
+  margin-top: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  font-size: .7rem; color: var(--muted); display: flex; align-items: center; gap: 8px;
+}
+.phone-bridge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+.phone-bridge b { color: var(--text); font-weight: 600; }
+.qr-card {
+  display: none; position: absolute; right: 0; bottom: 0; z-index: 3;
+  background: #fff; border-radius: 16px; padding: 12px; text-align: center;
+  box-shadow: 0 16px 40px rgba(0,0,0,.4);
+}
+@media (min-width: 1024px) { .qr-card { display: block; } }
+.qr-card img { width: 120px; height: 120px; display: block; }
+.qr-card p { font-size: .7rem; color: #333; margin-top: 6px; font-weight: 600; }
+
+/* ===== Секции ===== */
+.section { padding: clamp(64px, 10vw, 120px) 0; }
+.section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.section-head .kicker { color: var(--accent-cyan); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.section-head p { color: var(--muted); margin-top: 14px; }
+
+/* ===== Bento ===== */
+.bento { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .bento { grid-template-columns: repeat(4, 1fr); } }
+.bento-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 24px; transition: transform .25s, border-color .25s, box-shadow .25s, background .25s;
+}
+.bento-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-hover); box-shadow: var(--glow); }
+.bento-card.large { grid-column: span 1; }
+@media (min-width: 1024px) {
+  .bento-card.large { grid-column: span 2; }
+}
+.bento-icon {
+  width: 48px; height: 48px; border-radius: 12px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(130,160,255,.08); border: 1px solid var(--border-strong);
+  color: var(--accent-cyan);
+}
+.bento-icon svg { width: 24px; height: 24px; }
+.bento-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.bento-card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.toggle-list { margin-top: 14px; display: grid; gap: 8px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--text); }
+.toggle {
+  width: 40px; height: 22px; border-radius: 999px; background: rgba(130,160,255,.18);
+  position: relative; flex-shrink: 0; border: 1px solid var(--border);
+}
+.toggle::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--muted); transition: transform .2s, background .2s;
+}
+.toggle.on { background: rgba(61,210,245,.25); border-color: var(--accent-cyan); }
+.toggle.on::after { transform: translateX(18px); background: var(--accent-cyan); }
+
+/* ===== Шаги ===== */
+.steps { display: grid; gap: 24px; position: relative; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+.steps::before {
+  content: ""; position: absolute; top: 28px; left: 12%; right: 12%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  display: none;
+}
+@media (min-width: 768px) { .steps::before { display: block; } }
+.step { text-align: center; position: relative; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Manrope", sans-serif; font-weight: 800; font-size: 1.3rem;
+  background: var(--card); border: 1px solid var(--border-strong); color: var(--accent-cyan);
+  position: relative; z-index: 1;
+}
+.step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: .9rem; }
+.steps-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+/* ===== Обход блокировок ===== */
+.bypass-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 1024px) { .bypass-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+.bypass-text h2 { margin-bottom: 16px; }
+.bypass-text p { color: var(--muted); margin-bottom: 14px; }
+.bypass-text ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+.bypass-text li { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: .95rem; }
+.bypass-text li svg { width: 20px; height: 20px; color: var(--accent-cyan); flex-shrink: 0; margin-top: 3px; }
+.route-svg { width: 100%; height: auto; }
+.route-line { stroke: var(--accent-blue); stroke-width: 2; fill: none; stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -28; } }
+.route-node { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.5; }
+.route-label { fill: var(--text); font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; }
+.route-sub { fill: var(--muted); font-family: "Inter", sans-serif; font-size: 10px; }
+
+/* ===== Нюансы ===== */
+.caveat {
+  display: flex; gap: 18px; align-items: flex-start;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 24px; max-width: 860px; margin: 0 auto;
+}
+.caveat-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.35);
+  color: var(--warning); display: flex; align-items: center; justify-content: center;
+}
+.caveat-icon svg { width: 22px; height: 22px; }
+.caveat h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.caveat ul { list-style: none; display: grid; gap: 6px; color: var(--muted); font-size: .92rem; }
+.caveat li { padding-left: 18px; position: relative; }
+.caveat li::before { content: "—"; position: absolute; left: 0; color: var(--warning); }
+
+/* ===== FAQ ===== */
+.faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: border-color .2s; }
+.faq-item[open] { border-color: var(--border-strong); }
+.faq-item summary {
+  cursor: pointer; list-style: none; padding: 18px 22px;
+  font-family: "Manrope", sans-serif; font-weight: 700; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 48px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .chev { transition: transform .25s; color: var(--accent-cyan); flex-shrink: 0; }
+.faq-item[open] summary .chev { transform: rotate(180deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: -2px; }
+.faq-item .faq-body { padding: 0 22px 18px; color: var(--muted); font-size: .95rem; }
+
+/* ===== Финальный CTA ===== */
+.final-cta {
+  position: relative; border-radius: 24px; padding: 2px;
+  background: var(--grad-brand); max-width: 900px; margin: 0 auto;
+}
+.final-cta-inner {
+  background: var(--card); border-radius: 22px; padding: clamp(32px, 6vw, 56px);
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.final-cta h2 { margin-bottom: 4px; }
+.final-cta p { color: var(--muted); max-width: 480px; }
+.final-cta .qr-mini { background: #fff; padding: 8px; border-radius: 12px; width: 96px; height: 96px; }
+.final-cta .qr-mini img { width: 100%; height: 100%; display: block; }
+
+/* ===== Футер ===== */
+.site-footer { border-top: 1px solid var(--border); padding: 40px 0; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 1.1rem; }
+.footer-brand img { width: 28px; height: 28px; border-radius: 7px; }
+.footer-link { font-size: .8rem; word-break: break-all; color: var(--muted); }
+.footer-link a { color: var(--accent-cyan); }
+.footer-note { font-size: .8rem; color: var(--muted); }
+
+/* ===== Анимации появления ===== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержимому</a>
+
+<!-- ===== Шапка ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Torfors — на главную">
+      <img src="assets/icon.png" alt="" width="32" height="32">
+      <span>Torfors</span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Переключить тему">
+        <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">Скачать</a>
+      <button class="icon-btn burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
+    <a href="#features">Возможности</a>
+    <a href="#how">Как это работает</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="badge"><span class="dot"></span>Бесплатно · Android 8.0+</span>
+      <h1>Весь трафик телефона — <span class="grad-text">через Tor</span></h1>
+      <p class="hero-sub">Torfors — бесплатный Tor VPN для Android. Весь трафик устройства идёт через сеть Tor, а кнопка «Новый IP» меняет выходной узел в один тап.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Скачать для Android
+        </a>
+        <a class="btn btn-secondary" href="#how">Как установить</a>
+      </div>
+      <p class="hero-meta mono">v0.1.0 · APK · 267 МБ</p>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-1"><span class="orbit-dot"></span></div>
+      <div class="orbit orbit-2"><span class="orbit-dot" style="background:var(--accent-violet);box-shadow:0 0 12px var(--accent-violet)"></span></div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span>●●●</span></div>
+            <div class="phone-app-name"><img src="assets/icon.png" alt="" width="18" height="18">Torfors</div>
+            <div class="phone-connect">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Подключить
+            </div>
+            <div class="phone-status-line">Подключено</div>
+            <div class="phone-newip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              Новый IP
+            </div>
+            <div class="phone-bridge"><span class="dot"></span><span>Мост: <b>snowflake</b></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="qr-card">
+        <img src="assets/qr.svg" alt="QR-код для скачивания Torfors">
+        <p>Отсканируйте камерой телефона</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Возможности ===== -->
+<section class="section section-alt" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Возможности</div>
+      <h2>Всё, что нужно для приватного трафика</h2>
+      <p>Простое приложение без лишних функций — только то, что работает.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-card large reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg></div>
+        <h3>Весь трафик через Tor</h3>
+        <p>Весь трафик устройства идёт через сеть Tor — браузер, мессенджеры, приложения.</p>
+      </div>
+      <div class="bento-card large reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Кнопка «Новый IP»</h3>
+        <p>Смена выходного узла в один тап — без перезапуска приложения.</p>
+      </div>
+      <div class="bento-card large reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-4 4 4 4-4 4 4"/><path d="M4 7l4 4 4-4 4 4 4-4"/></svg></div>
+        <h3>Мосты</h3>
+        <p>snowflake, webtunnel и obfs4 — работает там, где Tor заблокирован.</p>
+      </div>
+      <div class="bento-card large reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></div>
+        <h3>Фильтр приложений</h3>
+        <p>Через VPN только выбранные приложения.</p>
+        <div class="toggle-list">
+          <div class="toggle-row"><span>YouTube</span><span class="toggle on"></span></div>
+          <div class="toggle-row"><span>Telegram</span><span class="toggle on"></span></div>
+          <div class="toggle-row"><span>WhatsApp</span><span class="toggle"></span></div>
+        </div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg></div>
+        <h3>Запасной канал</h3>
+        <p>Cloudflare WARP как резервный канал.</p>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Автообновление</h3>
+        <p>Приложение обновляется само.</p>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+        <h3>Тёмная и светлая тема</h3>
+        <p>Выберите удобный вид.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Как это работает ===== -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Как это работает</div>
+      <h2>Три шага до приватного трафика</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Скачайте APK</h3>
+        <p>Нажмите «Скачать для Android» — файл 267 МБ.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Разрешите установку</h3>
+        <p>Разрешите установку из неизвестных источников и откройте скачанный файл.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Нажмите «Подключить»</h3>
+        <p>Трафик пойдёт через сеть Tor.</p>
+      </div>
+    </div>
+    <p class="steps-note reveal">Приложение распространяется напрямую, не через магазин — поэтому APK устанавливается вручную.</p>
+  </div>
+</section>
+
+<!-- ===== Обход блокировок ===== -->
+<section class="section section-alt" id="bypass">
+  <div class="container bypass-grid">
+    <div class="bypass-text reveal">
+      <div class="kicker" style="color:var(--accent-cyan);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">Обход блокировок</div>
+      <h2>Работает там, где Tor заблокирован</h2>
+      <p>Мосты маскируют трафик под обычный HTTPS-трафик — приложение подключается даже при блокировке Tor.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>snowflake</b> — мост через WebRTC, обходит блокировки</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>webtunnel</b> — мост через обычный HTTPS</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>obfs4</b> — обфусцированный мост</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Запасной канал через <b>Cloudflare WARP</b></span></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <svg class="route-svg" viewBox="0 0 480 220" role="img" aria-label="Схема пути трафика: телефон, мост, сеть Tor, сайт">
+        <line class="route-line" x1="70" y1="110" x2="150" y2="110"/>
+        <line class="route-line" x1="230" y1="110" x2="310" y2="110"/>
+        <line class="route-line" x1="390" y1="110" x2="430" y2="110"/>
+        <rect class="route-node" x="10" y="70" width="60" height="80" rx="10"/>
+        <text class="route-label" x="40" y="105" text-anchor="middle">Телефон</text>
+        <text class="route-sub" x="40" y="122" text-anchor="middle">Torfors</text>
+        <rect class="route-node" x="150" y="70" width="80" height="80" rx="10"/>
+        <text class="route-label" x="190" y="105" text-anchor="middle">Мост</text>
+        <text class="route-sub" x="190" y="122" text-anchor="middle">snowflake</text>
+        <rect class="route-node" x="310" y="70" width="80" height="80" rx="10"/>
+        <text class="route-label" x="350" y="105" text-anchor="middle">Сеть Tor</text>
+        <text class="route-sub" x="350" y="122" text-anchor="middle">3 узла</text>
+        <rect class="route-node" x="430" y="70" width="40" height="80" rx="10"/>
+        <text class="route-label" x="450" y="105" text-anchor="middle">Сайт</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Нюансы ===== -->
+<section class="section">
+  <div class="container">
+    <div class="caveat reveal">
+      <div class="caveat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      </div>
+      <div>
+        <h3>Честно о нюансах</h3>
+        <ul>
+          <li>Tor медленнее обычного VPN — это цена приватности.</li>
+          <li>Файл большой (267 МБ) — рекомендуем качать по Wi-Fi.</li>
+          <li>Для видео и звонков используйте фильтр приложений.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">FAQ</div>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Это бесплатно? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="faq-body">Да, Torfors бесплатен. Приложение распространяется напрямую, без рекламы и подписок.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Почему не из Google Play? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="faq-body">Приложение распространяется напрямую, не через магазин — поэтому APK устанавливается вручную.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Как установить APK? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="faq-body">Скачайте APK, разрешите установку из неизвестных источников и откройте скачанный файл.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Что делать, если Tor заблокирован? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="faq-body">Используйте мосты snowflake, webtunnel или obfs4 — они маскируют трафик под обычный HTTPS. Запасной канал — Cloudflare WARP.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Как сменить IP? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="faq-body">Нажмите кнопку «Новый IP» — выходной узел сменится в один тап.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Финальный CTA ===== -->
+<section class="section">
+  <div class="container">
+    <div class="final-cta reveal">
+      <div class="final-cta-inner">
+        <h2>Попробуйте Torfors</h2>
+        <p>Бесплатный Tor VPN для Android. Весь трафик через сеть Tor.</p>
+        <a class="btn btn-primary" href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Скачать для Android
+        </a>
+        <div class="qr-mini"><img src="assets/qr.svg" alt="QR-код для скачивания Torfors"></div>
+        <p class="mono" style="font-size:.8rem">v0.1.0 · APK · 267 МБ</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== Футер ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><img src="assets/icon.png" alt="" width="28" height="28">Torfors</div>
+    <p class="footer-link mono"><a href="https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk">https://ednar.duckdns.org/tor-mobile/app-tormobile-0.1.0.apk</a></p>
+    <p class="footer-note">Установка: разрешите установку из неизвестных источников и откройте скачанный APK.</p>
+  </div>
+</footer>
+
+<script>
+// ===== Тема =====
+(function () {
+  var root = document.documentElement;
+  var sun = document.getElementById('icon-sun');
+  var moon = document.getElementById('icon-moon');
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    sun.style.display = theme === 'dark' ? 'block' : 'none';
+    moon.style.display = theme === 'dark' ? 'none' : 'block';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('torfors-theme'); } catch (e) {}
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  apply(theme);
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    apply(theme);
+    try { localStorage.setItem('torfors-theme', theme); } catch (e) {}
+  });
+})();
+
+// ===== Бургер-меню =====
+(function () {
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+// ===== Появление при скролле =====
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, i) {
+      if (entry.isIntersecting) {
+        setTimeout(function () { entry.target.classList.add('visible'); }, i * 60);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
