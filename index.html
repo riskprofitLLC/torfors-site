@@ -210,7 +210,7 @@ h3 { font-size: 1.25rem; }
 .phone-wrap { position: relative; z-index: 2; animation: float 6s ease-in-out infinite; }
 @keyframes float { 0%,100% { transform: translateY(-8px); } 50% { transform: translateY(8px); } }
 .phone {
-  width: 230px; border-radius: 36px; padding: 12px;
+  width: 230px; border-radius: 36px; padding: 6px 12px 12px;
   background: linear-gradient(160deg, #232a4d, #12162e);
   border: 1px solid var(--border-strong);
   box-shadow: 0 30px 60px rgba(0,0,0,.5), var(--glow);
@@ -222,7 +222,7 @@ h3 { font-size: 1.25rem; }
   transform: rotate(20deg); pointer-events: none;
 }
 .phone-notch {
-  width: 70px; height: 18px; border-radius: 0 0 14px 14px;
+  width: 70px; height: 12px; border-radius: 0 0 12px 12px;
   background: #0a0d1f; margin: 0 auto 8px;
 }
 .phone-screen {
@@ -267,7 +267,6 @@ h3 { font-size: 1.25rem; }
 .phone-newip:active { transform: scale(.97); }
 .phone-newip:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
 .phone-newip svg { width: 16px; height: 16px; color: var(--accent-cyan); }
-.phone-caption { text-align: center; font-size: .72rem; color: var(--muted); margin-top: 14px; }
 .qr-card {
   display: none; position: absolute; right: 0; bottom: 0; z-index: 3;
   background: #fff; border-radius: 16px; padding: 12px; text-align: center;
@@ -524,7 +523,6 @@ h3 { font-size: 1.25rem; }
             </button>
           </div>
         </div>
-        <p class="phone-caption">Иллюстрация интерфейса</p>
       </div>
       <div class="qr-card">
         <img src="assets/qr.svg" alt="QR-код для скачивания Torfors" width="120" height="120">
